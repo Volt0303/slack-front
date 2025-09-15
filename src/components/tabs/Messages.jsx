@@ -1,4 +1,4 @@
-import { VStack } from "@chakra-ui/react"
+import { HStack, VStack } from "@chakra-ui/react"
 import { useCallback, useContext, useEffect, useRef } from "react"
 import { METHODS, TYPES } from "../../constants/chat"
 import { SocketContext } from "../../providers/SocketProvider"
@@ -9,6 +9,7 @@ import Message from "../common/Messsage"
 const Messages = () => {
     const { socket, messages, setMessages } = useContext(SocketContext)
     const messageRef = useRef(null)
+    
     const listenMessageCreate = useCallback((status, data) => {
         if (status && data) setMessages([...messages, data])
         else toast.ERROR(data.message)
@@ -46,22 +47,24 @@ const Messages = () => {
     }, [messages])
 
     return (
-        <VStack w={"full"} flex={"1 1 0"} p={4}>
-            <VStack w={"full"} flex={"1 1 0"} overflowY={"auto"} scrollBehavior={"smooth"} gap={4}>
-                <VStack w={"full"} ref={messageRef}>
-                    {
-                        messages.length && messages.map((m, i) => {
-                            return (
-                                <Message key={i} message={m} />
-                            )
-                        })
-                    }
+        <HStack w={"full"} h={"full"}>
+            <VStack flex={"1 1 0"} h={"full"} p={4}>
+                <VStack w={"full"} flex={"1 1 0"} overflowY={"auto"} scrollBehavior={"smooth"} gap={4}>
+                    <VStack w={"full"} ref={messageRef}>
+                        {
+                            messages.length && messages.map((m, i) => {
+                                return (
+                                    <Message key={i} message={m} />
+                                )
+                            })
+                        }
+                    </VStack>
+                </VStack>
+                <VStack w={"full"} h={"180px"}>
+                    <MessageEditor isForThread={false} />
                 </VStack>
             </VStack>
-            <VStack w={"full"} h={"180px"}>
-                <MessageEditor />
-            </VStack>
-        </VStack>
+        </HStack>
     )
 }
 

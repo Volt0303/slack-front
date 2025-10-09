@@ -66,7 +66,6 @@ const Message = (props) => {
       onMouseEnter={() => setToolShow(true)}
       onMouseLeave={() => setToolShow(false)}
       position="relative"
-      gap={8}
       flexWrap={"wrap"}
       shadow={"0 0 4px black"}
       bg="#f0f0f0"
@@ -79,10 +78,10 @@ const Message = (props) => {
         <>
           <VStack flex="1" align="stretch" gap={2}>
             <HStack align="center" flexWrap="wrap" gap={4} fontSize={fontSize1} flexDir={flexDir}>
-              <UserAvatar w={"72px"} h={"72px"} url={message?.sender?.avatar} />
+              <UserAvatar w={"48px"} h={"48px"} url={message?.sender?.avatar} />
               <VStack flex={"1 1 0"} align={"flex-start"}>
-                <Text fontWeight="bold" fontSize={"24px"} color={"var(--mainColor)"} isTruncated maxW="70%">
-                  {message?.sender?.username?.toUpperCase() || "Unknown"}
+                <Text fontWeight="bold" fontSize={"16px"} color={"var(--mainColor)"} isTruncated maxW="70%">
+                  {message?.sender?.username || "Unknown"}
                 </Text>
                 <HStack w={"full"} justify={"space-between"}>
                   <Text flexShrink={0} color="#555" whiteSpace="nowrap">
@@ -104,7 +103,7 @@ const Message = (props) => {
                   {message?.mentions?.map((m) => {
                     const user = users.find((u) => u._id === m);
                     return (
-                      <Text key={m} fontSize={"20px"} fontWeight="bold" color="#0066cc">
+                      <Text key={m} fontWeight="bold" color="#0066cc">
                         @{user?.username || "Unknown"}
                       </Text>
                     );
@@ -112,7 +111,7 @@ const Message = (props) => {
                 </HStack>
               )}
               <HStack w={"full"} justify={"flex-start"}>
-                <Text fontSize={fontSize2} fontFamily={"cursive"} whiteSpace="pre-line" wordBreak="break-word" color="#222">
+                <Text fontFamily={"cursive"} whiteSpace="pre-line" wordBreak="break-word" color="#222">
                   {message.content}
                 </Text>
               </HStack>

@@ -99,7 +99,7 @@ const Thread = (props) => {
           <VStack w={"full"} ref={messageRef} gap={4}>
             {messages && parentMessage?._id ? (
               <>
-                {/* <Message message={{ ...parentMessage, parentID: "@" }} /> */}
+                <Message message={{ ...parentMessage, parentID: "@" }} />
                 <Divider borderWidth={"2px"} />
                 {messages.length ? (
                   messages.map((m, i) => (

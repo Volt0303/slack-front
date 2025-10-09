@@ -1,4 +1,4 @@
-import { Box, Fade, FormLabel, HStack, Input, Spinner, Text, Textarea, transform, VStack } from "@chakra-ui/react";
+import { Box, FormLabel, HStack, Input, Spinner, Text, Textarea, VStack } from "@chakra-ui/react";
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { FaBold, FaItalic, FaPaperPlane, FaPlus, FaRegSmile } from "react-icons/fa";
 import { useParams } from "react-router-dom";
@@ -6,9 +6,9 @@ import { upload } from "../../api/file";
 import { METHODS, TYPES } from "../../constants/chat";
 import { AuthContext } from "../../providers/AuthProvider";
 import { SocketContext } from "../../providers/SocketProvider";
+import toast from "../../utils/toast";
 import Emoticon from "./Emoticon";
 import Emoticons from "./Emoticons";
-import toast from "../../utils/toast";
 
 const MessageEditor = ({ isForThread }) => {
   const { user } = useContext(AuthContext);
@@ -55,8 +55,8 @@ const MessageEditor = ({ isForThread }) => {
 
   const createMessage = async () => {
     try {
-      if (!(message.content || files.length)) {
-        toast.ERROR("Type some words of files.");
+      if (!(message.content || files.length || message.emoticons.length)) {
+        toast.ERROR("Type some words, files or emos.");
         return;
       }
       const formData = new FormData();
@@ -69,7 +69,7 @@ const MessageEditor = ({ isForThread }) => {
     } catch (error) {
       toast("Upload failed. Try again.");
     }
-    setFiles({});
+    setFiles([]);
     setUploadProgress(0);
   };
 
